@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LineupLab — Starting Lineup Permutation Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+  <main class="container-xxl px-4 py-4 py-lg-5">
+    <div id="errorBanner" class="alert alert-danger d-none align-items-center justify-content-between mb-4"
+      role="alert">
+      <span id="errorBannerText" class="fw-semibold" style="font-size: 13px"></span>
+      <button type="button" id="errorBannerClose" class="btn-close" aria-label="Tutup pesan error"></button>
+    </div>
+
+    <!-- Hero Header -->
+    <section class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+      <div>
+        <h1 class="fw-bolder mb-0 hero-title" style="color: #263328; letter-spacing: -0.04em">
+          Starting Lineup <span class="font-serif fst-italic fw-normal" style="color: #5f7261">Permutation</span> Analyzer
+        </h1>
+      </div>
+      <div class="d-flex align-items-center gap-3 rounded-4 px-3 py-2 text-white"
+        style="background: #263328; box-shadow: 0 10px 24px rgba(38, 51, 40, 0.22)">
+        <div>
+          <span class="d-block fw-bold" style="font-size: 9px; letter-spacing: 0.12em; color: #efebd9">KOMPLEKSITAS WAKTU</span>
+          <span class="font-serif fst-italic" style="font-size: 18px; color: #efebd9">O(n · n!)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Horizontal Control Strip -->
+    <section class="panel p-4 mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-6 col-lg-3">
+          <label class="field-label d-block" for="datasetSelect">Dataset FIFA</label>
+          <select id="datasetSelect" class="form-select form-select-sm fw-semibold"
+            style="border-color: #b8b1a7; border-radius: 10px; padding: 9px 12px; font-size: 12px; color: #263328; background-color: #fff">
+            <option value="FIFA23_official_data.csv">FIFA23_official_data.csv</option>
+          </select>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <fieldset>
+            <legend class="field-label">Pilih Algoritma</legend>
+            <div class="row g-1 rounded-3 p-1" style="background: #d1cac1">
+              <div class="col-6">
+                <button type="button" class="btn w-100 algo-btn active" data-algo="iterative">Iteratif</button>
+              </div>
+              <div class="col-6">
+                <button type="button" class="btn w-100 algo-btn" data-algo="recursive">Rekursif</button>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <fieldset>
+            <legend class="field-label">Jumlah Pemain</legend>
+            <div class="row g-2">
+              <div class="col-3"><button type="button" class="size-button w-100" data-size="5">5</button></div>
+              <div class="col-3"><button type="button" class="size-button w-100 active" data-size="6">6</button></div>
+              <div class="col-3"><button type="button" class="size-button w-100" data-size="7">7</button></div>
+              <div class="col-3"><button type="button" class="size-button w-100" data-size="8">8</button></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="fw-bold" style="font-size: 10px; letter-spacing: 0.1em; color: #5f7261">TOTAL LINEUP</span>
+            <span id="possibilitiesValue" class="fw-black" style="font-size: 18px; letter-spacing: -0.02em; color: #263328">720</span>
+          </div>
+          <button id="runAnalysisBtn" type="button" class="run-button border-0">
+            <span id="runBtnLabel">Jalankan Analisis</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Showcase Row: Pitch (Left) + Players Table (Right) -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-7">
+        <section class="panel overflow-hidden h-100 d-flex flex-column">
+          <div
+            class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 border-bottom px-4 py-3"
+            style="border-color: #d1cac1 !important">
+            <div>
+              <p class="eyebrow mb-1">PREVIEW HASIL</p>
+              <h2 class="h5 fw-bolder mb-0">Susunan Starting Lineup</h2>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span id="runTimeBadge" class="rounded-pill px-3 py-1 fw-bold d-none"
+                style="background: #263328; color: #efebd9; font-size: 11px"> 0.00 ms </span>
+              <div id="samplePager" class="btn-group btn-group-sm d-none" role="group"
+                aria-label="Sample lineup navigation">
+                <button type="button" id="prevSampleBtn" class="btn btn-outline-secondary"
+                  style="font-size: 11px">‹</button>
+                <span id="sampleIndexLabel" class="btn btn-outline-secondary disabled"
+                  style="font-size: 11px; color: #263328">#1</span>
+                <button type="button" id="nextSampleBtn" class="btn btn-outline-secondary"
+                  style="font-size: 11px">›</button>
+              </div>
+            </div>
+          </div>
+          <div class="pitch-wrap p-3 p-md-4 flex-grow-1 d-flex align-items-center">
+            <div class="pitch w-100">
+              <div class="pitch-circle"></div>
+              <div class="pitch-box pitch-box-left"></div>
+              <div class="pitch-box pitch-box-right"></div>
+              <div id="lineupGrid" class="lineup-grid">
+                <p class="mb-0 text-white fw-semibold" style="grid-column: 1 / -1; text-align: center; font-size: 12px">
+                  Memuat pemain dari dataset FIFA...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-5">
+        <section class="panel p-4 h-100">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+            <div>
+              <p class="eyebrow mb-1">DATA STATISTIK PEMAIN</p>
+              <h2 class="h5 fw-bolder mb-0">Pemain Terpilih</h2>
+            </div>
+            <span id="datasetCountBadge" class="rounded-pill px-3 py-1 fw-bold"
+              style="background: #d1cac1; color: #263328; font-size: 11px"> Top Rating </span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 benchmark-table">
+              <thead>
+                <tr class="border-bottom" style="border-color: #d1cac1 !important">
+                  <th>#</th>
+                  <th>NAMA PEMAIN</th>
+                  <th>POSISI</th>
+                  <th>OVR</th>
+                  <th>KLUB</th>
+                  <th>NEGARA</th>
+                </tr>
+              </thead>
+              <tbody id="playersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Benchmark & Visualization Row -->
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <section class="panel p-4 h-100">
+          <div class="mb-4">
+            <p class="eyebrow mb-1">BENCHMARK</p>
+            <h2 class="h5 fw-bolder mb-0">Tabel Running Time</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-borderless align-middle mb-0 benchmark-table">
+              <thead>
+                <tr class="border-bottom" style="border-color: #d1cac1 !important">
+                  <th>INPUT</th>
+                  <th>KEMUNGKINAN</th>
+                  <th>ITERATIF</th>
+                  <th>REKURSIF</th>
+                </tr>
+              </thead>
+              <tbody id="benchmarkTableBody">
+                <tr>
+                  <td colspan="4" class="text-center text-muted py-4">Belum dijalankan — klik Jalankan Analisis</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-7">
+        <section class="panel p-4 h-100 d-flex flex-column">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <p class="eyebrow mb-0">VISUALISASI</p>
+            <div class="d-flex gap-3 fw-bold" style="font-size: 11px; color: #263328">
+              <span class="d-flex align-items-center gap-1"> <i class="rounded-circle d-inline-block"
+                  style="width: 8px; height: 8px; background: #6d8c75"></i> Iteratif </span>
+              <span class="d-flex align-items-center gap-1"> <i class="rounded-circle d-inline-block"
+                  style="width: 8px; height: 8px; background: #263328"></i> Rekursif </span>
+            </div>
+          </div>
+          <div class="position-relative flex-grow-1" style="min-height: 230px">
+            <canvas id="benchmarkChart"></canvas>
+            <div id="chartEmptyOverlay"
+              class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+              <p class="mb-0 rounded-3 px-3 py-2 fw-semibold shadow-sm"
+                style="font-size: 11px; color: #263328; background: #f7f4ea">Jalankan analisis untuk melihat grafik</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+
+</html>

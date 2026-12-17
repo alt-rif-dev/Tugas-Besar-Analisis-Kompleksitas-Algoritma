@@ -1,0 +1,32 @@
+node_modules/
+dist/
+build/
+.cache/
+.env*
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+*-debug.log*
+logs/
+*.log
+.claude-replay.*
+.tmp-*
+/.figma/design-context/
+
+# Platform-managed agentplat state, not project source. In the
+# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
+# repo root IS the workspace root, so these land inside this repo rather than
+# beside it.
+/.plugins/
+/.opencode-skills/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Kiro agent skills
+/.agents/
+.agents
+__pycache__
+_AKA__Deskripsi_Tugas_Besar 2627_1.pdf
+AGENTS.MD
