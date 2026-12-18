@@ -27,7 +27,7 @@ _DATASET_CACHE: Dict[str, List[Dict[str, Any]]] = {}
 
 
 def list_datasets() -> List[str]:
-    files = glob.glob(os.path.join(BASE_DIR, "FIFA*_official_data.csv"))
+    files = glob.glob(os.path.join(BASE_DIR, "data", "FIFA*_official_data.csv"))
     names = sorted((os.path.basename(path) for path in files), reverse=True)
     return names
 
@@ -56,7 +56,7 @@ def load_players(dataset_name: str) -> List[Dict[str, Any]]:
     if dataset_name in _DATASET_CACHE:
         return _DATASET_CACHE[dataset_name]
 
-    csv_path = os.path.join(BASE_DIR, dataset_name)
+    csv_path = os.path.join(BASE_DIR, "data", dataset_name)
     players: List[Dict[str, Any]] = []
     with open(csv_path, mode="r", encoding="utf-8", errors="replace", newline="") as handle:
         reader = csv.DictReader(handle)
