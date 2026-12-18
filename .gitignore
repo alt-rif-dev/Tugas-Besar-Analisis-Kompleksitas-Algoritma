@@ -26,6 +26,7 @@ __pycache__/
 
 # Kiro agent skills
 /.agents/
+AGENTS.md
 .agents
 __pycache__
 _AKA__Deskripsi_Tugas_Besar 2627_1.pdf
